@@ -38,7 +38,3 @@ secrets.json
 Thumbs.db
 .DS_Store
 
-# Local editor/tooling session data
-.claude/
-.cursor/
-.aider*

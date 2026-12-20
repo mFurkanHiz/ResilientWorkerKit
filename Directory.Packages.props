@@ -13,7 +13,12 @@
   <!-- Framework-independent -->
   <ItemGroup>
     <PackageVersion Include="Cronos" Version="0.13.0" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+    <!--
+      Build-only (PrivateAssets=All, CI builds only); nothing flows to package consumers.
+      8.0.0 pulls Microsoft.Build.Tasks.Git 8.0.0 (GHSA-23fw-v26w-5fgq), which has no patched
+      8.x release, so this follows the SDK-aligned 10.0 line.
+    -->
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.405" />
   </ItemGroup>
 
   <!-- .NET 8 targets -->
@@ -53,6 +58,12 @@
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
+    <!--
+      Elevated to a direct reference in the integration tests to override the 9.0.4 that
+      Microsoft.Data.SqlClient 6.1.1 (via EF Core's SQL Server provider) pulls transitively,
+      which carries GHSA-846f-f764-76mx and GHSA-2fmv-rv2c-59x7. No shipped package depends on it.
+    -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
   </ItemGroup>
 
   <!-- Test tooling (framework-independent) -->

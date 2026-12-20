@@ -6,7 +6,7 @@ idempotency, failure isolation and health checks for jobs hosted in the .NET Gen
 [![CI](https://github.com/mFurkanHiz/ResilientWorkerKit/actions/workflows/ci.yml/badge.svg)](https://github.com/mFurkanHiz/ResilientWorkerKit/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/ResilientWorkerKit)](https://www.nuget.org/packages/ResilientWorkerKit)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%208.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
-[![Coverage](https://img.shields.io/badge/coverage-85.7%25%20lines-brightgreen)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md#coverage)
+[![Coverage](https://img.shields.io/badge/coverage-~86%25%20lines-brightgreen)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md#coverage)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/LICENSE)
 
 ## What it does
@@ -310,8 +310,8 @@ Unit and integration tests run on `net10.0` and `net8.0`, on Linux and Windows, 
 to `main` and every pull request. Integration tests use a real Generic Host, a real SQLite
 database that survives restarts and a real HTTP server; on Linux the store tests also run against
 SQL Server. Scheduling tests use `FakeTimeProvider`, so DST, leap-year and month-end cases run in
-milliseconds. Coverage is collected in CI (coverlet, Linux leg, both suites); the last measurement
-for 2.0.0 was 85.7% lines, 79.4% branches and 93.3% methods. See
+milliseconds. Coverage is collected in CI (coverlet, Linux leg, both suites): about 86% of lines,
+79% of branches and 93% of methods for 2.0.0, varying by a few tenths between runs. See
 [testing](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md).
 
 Bug reports and pull requests are welcome via

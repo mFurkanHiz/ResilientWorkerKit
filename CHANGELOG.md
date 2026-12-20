@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html): from 1.0 onwards, breaking changes
 require a major version and additive capabilities a minor one.
 
+## [Unreleased]
+
+### Deprecated
+
+- **The `net8.0` target.** .NET 8 left support on 10 November 2026. The target stays
+  throughout 2.0.x for hosts that have not moved yet, and will be removed in 3.0.0.
+
 ## [2.0.0] — 2026-12-20
 
 Core hardening ahead of the first NuGet publication. The headline: **executing a durably

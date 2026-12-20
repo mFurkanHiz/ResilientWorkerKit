@@ -100,9 +100,9 @@ accidental release:
 
 ## Target frameworks
 
-The libraries multi-target `net10.0` and `net8.0`. .NET 8 left support on 10 November 2026;
-per the standing policy the `net8.0` leg is dropped in the first major version released after
-that date — when that major version happens is the owner's call.
+The libraries multi-target `net10.0` and `net8.0`. .NET 8 left support on 10 November 2026.
+Decided (2026-12-21): the `net8.0` leg stays throughout 2.0.x for hosts that have not moved
+yet, and is dropped in 3.0.0.
 
 ## Versioning policy
 

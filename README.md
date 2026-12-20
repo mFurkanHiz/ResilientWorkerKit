@@ -250,8 +250,8 @@ possibly stuck. Thresholds are set per job with `WithHealthThresholds(...)` —
 
 - Target frameworks: `net10.0` and `net8.0`. Each target gets framework-matched
   `Microsoft.Extensions.*` dependencies. .NET 8 reached end of support in November 2026; the
-  `net8.0` target is kept for hosts that have not moved yet and will be removed in a future
-  major version.
+  `net8.0` target stays throughout 2.0.x for hosts that have not moved yet and will be
+  removed in 3.0.0.
 - A .NET Generic Host (Worker Service or ASP.NET Core application).
 - For durable state: an EF Core relational provider (tested with SQLite and SQL Server).
 

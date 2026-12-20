@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html): from 1.0 onwards, breaking changes
 require a major version and additive capabilities a minor one.
 
-## [2.0.0] — 2026-08-03
+## [2.0.0] — 2026-12-20
 
 Core hardening ahead of the first NuGet publication. The headline: **executing a durably
 planned occurrence can no longer lose it**, whatever the crash timing. The version is major
@@ -91,6 +91,13 @@ looking supported.
   loudly (never silently passes) where no server is available.
 - Package validation (`EnablePackageValidation`) on every shipped package.
 - Log events 1037–1042 for the lease lifecycle and chain recovery.
+
+### Security
+
+- Build- and test-only transitive packages flagged by NuGet audit were updated:
+  `Microsoft.SourceLink.GitHub` 10.0.405 (CI builds only, `PrivateAssets=All`) and
+  `System.Security.Cryptography.Pkcs` 10.0.16 (integration tests only). The dependencies of
+  the shipped packages are unchanged.
 
 ### Upgrading
 

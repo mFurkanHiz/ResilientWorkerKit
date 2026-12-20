@@ -84,7 +84,8 @@ than one.
       `README.md` and `icon.png`; `sourcelink test` passes on the `.snupkg` PDBs.
 - [ ] Clean-consumer smoke test against the local `artifacts/` feed: restore, build, run, on
       net10.0 and net8.0.
-- [ ] README install instructions match reality (see "flip the README" below).
+- [ ] README install commands and NuGet badges name the package ids being published, and each
+      package's own `src/<Package>/README.md` (the page nuget.org shows) uses absolute links only.
 
 ## Publish (stage 2B, only after the owner's explicit approval)
 
@@ -101,9 +102,9 @@ than one.
    with SourceLink enabled).
 5. Post-publish consumer test: in a clean project with **only** nuget.org as a source,
    `dotnet add package ResilientWorkerKit --version 2.0.0`, build, run the smoke job.
-6. Flip the README: replace the "Not on NuGet yet" note with the install commands, and update
-   [roadmap.md](roadmap.md)'s publication section. Create the GitHub release for the tag with
-   the CHANGELOG section as its notes and the packed artifacts attached.
+6. Check that the README's `dotnet add package` commands and NuGet badges now resolve, and
+   update [roadmap.md](roadmap.md)'s publication section. Create the GitHub release for the tag
+   with the CHANGELOG section as its notes and the packed artifacts attached.
 
 ## Rollback / unlist plan
 

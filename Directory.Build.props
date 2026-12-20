@@ -2,10 +2,11 @@
 
   <PropertyGroup>
     <!--
-      Libraries multi-target the two supported LTS releases:
+      Target frameworks:
         net10.0 — current LTS, so consumers get framework-matched dependencies
-        net8.0  — still in support until November 2026, for hosts that have not moved yet
-      Samples and tests build for net10.0 only; nothing about them needs downlevel coverage.
+        net8.0  — .NET 8 left support on 10 November 2026; the target is kept for now, and
+                  dropping it is a major-version decision that rests with the owner
+      Samples build for net10.0 only; tests run on both frameworks (see below).
     -->
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>

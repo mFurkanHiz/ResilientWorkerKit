@@ -79,26 +79,30 @@ These stay out regardless of demand, because they change what the library *is*:
 
 ## NuGet publication
 
-Publication is intentionally **not** wired into CI, so a push can never become an accidental
-release. The machinery is ready; publishing is a deliberate, manual act:
+**2.0.0 has been live on nuget.org since 20 December 2026** — all five packages
+(`ResilientWorkerKit`, `.Abstractions`, `.EntityFrameworkCore`, `.HealthChecks`, `.Http`)
+with their symbol packages, published from tag `v2.0.0` through the gated process below.
+Publication remains deliberately **not** wired into CI, so a push can never become an
+accidental release:
 
-- A separate [Release workflow](../.github/workflows/release.yml) exists: manual-only
-  (`workflow_dispatch`), tag-gated (the tag must exist and match the built version),
-  environment-gated, running the full test suite — SQL Server included — against the exact
-  tag before packing and pushing (with symbol packages alongside).
-- Credentials: NuGet **Trusted Publishing** (OIDC) preferred, a scoped push-only API key as
-  the documented fallback — see [release-checklist.md](release-checklist.md), which also
-  carries the rollback/unlist plan and the ownership plan.
-- The five package ids were verified **available** on nuget.org; none is reserved or
-  published yet. Prefix reservation for `ResilientWorkerKit.*` is planned for after the
-  first publication.
+- The [Release workflow](../.github/workflows/release.yml) is manual-only
+  (`workflow_dispatch`), tag-gated (the tag must exist, match the built version and lie on
+  `main`'s history) and environment-gated, and it runs the full test suite — SQL Server
+  included — against the exact tag before packing and pushing (symbol packages alongside).
+- Credentials: NuGet **Trusted Publishing** (OIDC) — this is what published 2.0.0; a scoped
+  push-only API key stays documented as the fallback — see
+  [release-checklist.md](release-checklist.md), which also carries the rollback/unlist plan
+  and the ownership plan.
+- Prefix reservation for `ResilientWorkerKit.*` is still open, now that the first
+  publication it was waiting on exists.
 - The release notes keep the exactly-once limitation and the single-instance constraint at
   the top — the two things an adopter most needs to know up front.
 
 ## Target frameworks
 
-The libraries multi-target `net10.0` and `net8.0`, the two LTS releases in support. The `net8.0`
-leg is dropped in the first major version released after .NET 8 leaves support in November 2026.
+The libraries multi-target `net10.0` and `net8.0`. .NET 8 left support on 10 November 2026;
+per the standing policy the `net8.0` leg is dropped in the first major version released after
+that date — when that major version happens is the owner's call.
 
 ## Versioning policy
 

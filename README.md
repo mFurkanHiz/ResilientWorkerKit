@@ -6,7 +6,7 @@ idempotency, failure isolation and health checks for jobs hosted in the .NET Gen
 [![CI](https://github.com/mFurkanHiz/ResilientWorkerKit/actions/workflows/ci.yml/badge.svg)](https://github.com/mFurkanHiz/ResilientWorkerKit/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/ResilientWorkerKit)](https://www.nuget.org/packages/ResilientWorkerKit)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%208.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
-[![Coverage](https://img.shields.io/badge/coverage-86.1%25%20lines-brightgreen)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md#coverage)
+[![Coverage](https://img.shields.io/badge/coverage-85.7%25%20lines-brightgreen)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md#coverage)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/LICENSE)
 
 ## What it does
@@ -31,6 +31,8 @@ retry policy, durable progress and execution history.
   relational providers) for state that must survive a restart.
 - **Observability** — structured logs with correlation scopes, `System.Diagnostics.Metrics`
   metrics, `ActivitySource` traces and per-job health checks with stuck-job detection.
+- **Graceful shutdown** — running jobs receive the cancellation token and a configurable grace
+  period; an execution stopped this way is recorded as cancelled, not as successful.
 - **HTTP clients** — typed `HttpClient` registration with retry, `Retry-After`, circuit breaker,
   timeouts, correlation and idempotency-key headers, and logging that never records secrets.
 
@@ -197,6 +199,7 @@ using ResilientWorkerKit.EntityFrameworkCore;
 
 builder.Services.AddResilientWorkerKit(kit =>
 {
+    // UseSqlite comes from the Microsoft.EntityFrameworkCore.Sqlite package.
     kit.UseEntityFrameworkCore(db => db.UseSqlite("Data Source=worker.db"));
     // or: db.UseSqlServer(connectionString)
 
@@ -258,7 +261,8 @@ possibly stuck. Thresholds are set per job with `WithHealthThresholds(...)` —
 - **Single active host instance** — job locking is in-process; two instances against one
   database can run the same job twice. (The `RetryLater` queue is lease-based and already safe
   across instances; the engine as a whole is not.)
-- **No dashboard or admin API**, and job definitions live in code.
+- **No dashboard or admin API**, and job definitions live in code. A manual-trigger extension
+  point (`IManualJobTrigger`) exists; an HTTP surface around it does not.
 - **Not a job queue or workflow engine** — no fire-and-forget enqueueing, inter-job dependencies,
   fan-out/fan-in or compensation. Hangfire, Quartz.NET or Temporal fit those needs better.
 
@@ -286,6 +290,7 @@ SQLite.
 
 | Topic | |
 |---|---|
+| Background | [Problem analysis](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/problem-analysis.md): the failure patterns of hand-written workers that the kit addresses |
 | Concepts | [Architecture](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/architecture.md) · [Execution semantics](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/execution-semantics.md) · [Public API](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/public-api.md) · [FAQ and design notes](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/faq.md) |
 | Scheduling | [Scheduling](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/scheduling.md) · [Monthly scheduling](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/monthly-scheduling.md) |
 | Reliability | [Failure handling](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/failure-handling.md) · [Checkpoints](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/checkpoints.md) · [Idempotency](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/idempotency.md) |
@@ -302,10 +307,12 @@ dotnet test
 ```
 
 Unit and integration tests run on `net10.0` and `net8.0`, on Linux and Windows, for every push
-to `main` and every pull request. Integration tests use a real Generic Host, a real SQLite database that survives
-restarts and a real HTTP server; on Linux the store tests also run against SQL Server. Scheduling
-tests use `FakeTimeProvider`, so DST, leap-year and month-end cases run in milliseconds. Coverage
-is collected in CI; see [testing](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md).
+to `main` and every pull request. Integration tests use a real Generic Host, a real SQLite
+database that survives restarts and a real HTTP server; on Linux the store tests also run against
+SQL Server. Scheduling tests use `FakeTimeProvider`, so DST, leap-year and month-end cases run in
+milliseconds. Coverage is collected in CI (coverlet, Linux leg, both suites); the last measurement
+for 2.0.0 was 85.7% lines, 79.4% branches and 93.3% methods. See
+[testing](https://github.com/mFurkanHiz/ResilientWorkerKit/blob/main/docs/testing.md).
 
 Bug reports and pull requests are welcome via
 [GitHub issues](https://github.com/mFurkanHiz/ResilientWorkerKit/issues).
